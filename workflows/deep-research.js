@@ -187,7 +187,7 @@ Check: does it actually answer the question; are key numbers correct and current
 
   phase('Fix')
   await agent(`Revise ${OUT}/report.md to address these review findings: ${JSON.stringify(review.issues)}
-Verify any number you change against its source. Keep the structure. At the end of the report, add or update a short "Review" section: reviewer = independent Claude Opus 5.5 (high effort), round ${round}, and the main changes made. Return a one-line summary of changes.`, { label: `fix-${round}`, phase: 'Fix' })
+Verify any number you change against its source. Keep the structure. At the end of the report, add or update a short "Review" section: reviewer = independent Claude Opus (high effort, include the actual version only if verified), round ${round}, and the main changes made. Return a one-line summary of changes.`, { label: `fix-${round}`, phase: 'Fix' })
 
   if (!review.issues.some(i => i.severity === 'critical')) break
   log(`Round ${round} had critical issues; running a second review.`)
